@@ -1,0 +1,75 @@
+# Personal Fitness Tracker Project
+
+class FitnessTracker:
+    def __init__(self, name):
+        self.name = name
+        self.file_name = "fitness_data.txt"
+
+    def add_record(self, date, steps, calories, workout_time, water):
+        record = f"{date},{steps},{calories},{workout_time},{water}\n"
+        with open(self.file_name, "a") as file:
+            file.write(record)
+        print("✔ Fitness record added successfully")
+
+    def view_records(self):
+        try:
+            with open(self.file_name, "r") as file:
+                print("\nDate | Steps | Calories | Workout(min) | Water(L)")
+                print("-" * 50)
+                for line in file:
+                    data = line.strip().split(",")
+                    print(f"{data[0]} | {data[1]} | {data[2]} | {data[3]} | {data[4]}")
+        except FileNotFoundError:
+            print("⚠ No records found")
+
+    def total_calories(self):
+        total = 0
+        try:
+            with open(self.file_name, "r") as file:
+                for line in file:
+                    data = line.strip().split(",")
+                    total += int(data[2])
+            print(f"\n🔥 Total Calories Burned: {total}")
+        except FileNotFoundError:
+            print("⚠ No records found")
+
+
+def menu():
+    print("\n--- Personal Fitness Tracker ---")
+    print("1. Add Fitness Record")
+    print("2. View Fitness Records")
+    print("3. View Total Calories Burned")
+    print("4. Exit")
+
+
+def main():
+    name = input("Enter your name: ")
+    tracker = FitnessTracker(name)
+
+    while True:
+        menu()
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            date = input("Date (DD-MM-YYYY): ")
+            steps = int(input("Steps Walked: "))
+            calories = int(input("Calories Burned: "))
+            workout_time = int(input("Workout Time (minutes): "))
+            water = float(input("Water Intake (liters): "))
+            tracker.add_record(date, steps, calories, workout_time, water)
+
+        elif choice == "2":
+            tracker.view_records()
+
+        elif choice == "3":
+            tracker.total_calories()
+
+        elif choice == "4":
+            print("👋 Exiting Fitness Tracker. Stay Healthy!")
+            break
+
+        else:
+            print("❌ Invalid choice. Try again.")
+
+
+main()
